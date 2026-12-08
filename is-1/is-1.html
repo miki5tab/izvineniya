@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Извинение</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        p {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #dcdcdc;
+        }
+        .emoji {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .btn {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #357abd;
+            transform: scale(1.03);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #ffd700;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Страница 1 -->
+        <div class="page active" id="page1">
+            <span class="emoji">🥹</span>
+            <h1>Здравствуйте, это Амбарцумян Милена, у меня есть что вам сказать</h1>
+            <button class="btn" onclick="nextPage(2)">Читать далее →</button>
+        </div>
+
+        <!-- Страница 2 -->
+        <div class="page" id="page2">
+            <span class="emoji">🙏🏻</span>
+            <h1>Извините мою душу грешную, что накопила столько долгов, выслушайте мои жалкие оправдания</h1>
+            <button class="btn" onclick="nextPage(3)">Выслушать →</button>
+        </div>
+
+        <!-- Страница 3 -->
+        <div class="page" id="page3">
+            <span class="emoji">😭</span>
+            <p>
+                По очень несчастливой случайности все мероприятия и соревнования выпадали на вторник, 
+                там посвята в баскетхолле, день народного единства, погружение, волейбол (кстати мы заняли 3 место!!!) 
+                а потом я слегла с ангиной. Некоторые справки у меня есть, они у старосты. 
+                Понимаю, это не ваши проблемы, а мои, что я на все это подписываюсь, но сжальтесь надо мной.
+            </p>
+            <p style="font-weight: 600; color: #fff;">
+                Подведя итог, извините пожалуйста за накопленные долги, я на этой неделе буду приходить 
+                к вам на пары и сдавать их. Вы принимаете мои извинения?
+            </p>
+            <div class="btn-group">
+                <button class="btn" onclick="showAnswer('Да, я принимаю извинения 🙏🏻')">Да</button>
+                <button class="btn btn-secondary" onclick="showAnswer('Я подумаю 🤔')">Я подумаю</button>
+                <button class="btn btn-secondary" onclick="showAnswer('Возможно 😉')">Возможно</button>
+                <button class="btn btn-secondary" onclick="showAnswer('Быть может 🙂‍↕️')">Быть может</button>
+                <button class="btn btn-secondary" onclick="showAnswer('Посмотрим 👀')">Посмотрим</button>
+            </div>
+            <div class="result" id="result"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            // Скрыть все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Показать нужную
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        function showAnswer(text) {
+            document.getElementById('result').innerText = text;
+        }
+    </script>
+</body>
+</html>
